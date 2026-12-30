@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d0d0f" />
-  <title>ZEMENAY — VIP Loyalty &amp; Retention</title>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>ZEMENAY — VIP Loyalty Club</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
-      --bg: #0d0d0f;
-      --surface: #17171b;
-      --surface-2: #202026;
-      --border: #2e2e36;
-      --text: #f5f2eb;
-      --muted: #a19d94;
-      --accent: #c8a25e;
-      --accent-soft: rgba(200, 162, 94, 0.14);
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --surface: #131315;
+      --surface-2: #1c1c20;
+      --border: #28282f;
+      --text: #f3f2f0;
+      --muted: #9b9b9f;
+      --accent: #c01e26;
+      --accent-light: #e5484d;
+      --accent-soft: rgba(192, 30, 38, 0.15);
+      --btn-ink: #ffffff;
       --ok: #34d399;
       --warn: #f59e0b;
       --danger: #f87171;
@@ -25,59 +30,64 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #1f1a13 0%, var(--bg) 42%);
+      background: radial-gradient(circle at top center, rgba(192, 30, 38, 0.15) 0%, var(--bg) 44%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 64px; }
-    .wrap-narrow { max-width: 480px; margin: 0 auto; }
+    .wrap { max-width: 500px; margin: 0 auto; padding: 18px 16px 56px; }
 
     /* Header */
     header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 10px 0 20px; border-bottom: 1px solid var(--border);
-      margin-bottom: 24px; flex-wrap: wrap;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 8px; padding: 8px 0 20px; border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
     }
-    .brand-lockup { display: flex; flex-direction: column; }
+    .brand-logo {
+      height: 96px; width: auto; max-width: 240px; object-fit: contain; display: block;
+    }
+    .brand-lockup { display: flex; flex-direction: column; align-items: center; }
     .brand-name {
-      font-size: 1.45rem; letter-spacing: 0.22em; font-weight: 700;
-      color: var(--accent); text-transform: uppercase;
+      font-size: 1.5rem; letter-spacing: 0.26em; font-weight: 400;
+      color: #d4d4d8; text-transform: uppercase;
     }
-    .brand-tag { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-tag { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; }
 
-    .sync-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 11px; border-radius: 999px; font-size: 0.78rem;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    .promo-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-bottom: 16px;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
-    .dot.live { background: var(--ok); box-shadow: 0 0 8px rgba(52,211,153,.55); }
-    .dot.err { background: var(--danger); }
+    .promo-banner strong { color: var(--accent-light); }
 
     /* Buttons & Inputs */
     button, .btn {
       appearance: none; border: 1px solid var(--border); cursor: pointer;
       background: var(--surface-2); color: var(--text); font-size: 0.9rem; font-weight: 600;
-      padding: 10px 15px; border-radius: 10px; transition: 0.15s ease;
+      padding: 11px 15px; border-radius: 10px; transition: 0.15s ease;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none;
+      text-decoration: none; font-family: inherit;
     }
     button:hover, .btn:hover { border-color: var(--accent); }
+    button:focus-visible, .btn:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary {
-      background: var(--accent); color: #111; border-color: var(--accent);
+      background: var(--accent); color: var(--btn-ink); border-color: var(--accent);
     }
-    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:hover { filter: brightness(1.1); }
     .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
     .btn-ghost:hover { color: var(--text); border-color: var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .btn-ok { background: rgba(52,211,153,.14); border-color: rgba(52,211,153,.4); color: var(--ok); }
-    .btn-danger { background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.35); color: var(--danger); }
-    .btn-wa { background: rgba(37,211,102,.14); border-color: rgba(37,211,102,.45); color: #4ade80; }
-    .btn-tg { background: rgba(56,189,248,.14); border-color: rgba(56,189,248,.4); color: #38bdf8; }
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 9px; }
+    .btn-wa { background: rgba(37, 211, 102, 0.14); border-color: rgba(37, 211, 102, 0.45); color: #4ade80; }
     .btn-block { width: 100%; }
 
     .card {
@@ -85,232 +95,181 @@
       border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
     }
     .offer-hero {
-      background: linear-gradient(135deg, var(--accent-soft), rgba(23,23,27,0.95));
+      background: linear-gradient(135deg, var(--accent-soft), rgba(19, 19, 21, 0.96));
       border: 1px solid var(--accent); border-radius: var(--radius);
       padding: 20px; text-align: center; margin-bottom: 18px;
     }
     .offer-eyebrow {
-      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--accent); font-weight: 700; margin-bottom: 6px;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent-light); font-weight: 700; margin-bottom: 6px;
     }
-    .offer-headline { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .offer-headline { font-size: 1.32rem; font-weight: 700; margin-bottom: 5px; }
     .offer-sub { font-size: 0.86rem; color: var(--muted); }
 
+    .perks-strip {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 18px;
+    }
+    @media (max-width: 420px) { .perks-strip { grid-template-columns: 1fr; } }
+    .perk-pill {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 13px; font-size: 0.8rem; color: var(--muted);
+    }
+    .perk-pill strong {
+      display: block; color: var(--accent-light); font-size: 0.74rem;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px;
+    }
+
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
-    input, select, textarea {
+    input, textarea {
       width: 100%; background: var(--bg); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 13px; font-size: 0.94rem; outline: none; font-family: inherit;
+      padding: 11px 13px; font-size: 0.95rem; outline: none; font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { resize: vertical; min-height: 96px; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 88px; }
     .field { margin-bottom: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .badge {
-      display: inline-flex; align-items: center; padding: 3px 9px;
-      border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      display: inline-flex; align-items: center; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 700;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
     }
-    .badge-accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .badge-ok { background: rgba(52,211,153,.14); border-color: rgba(52,211,153,.4); color: var(--ok); }
-    .badge-warn { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.4); color: var(--warn); }
+    .badge-ok { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.4); color: var(--ok); }
 
-    /* VIP Pass */
+    .invite-pill {
+      display: inline-block; margin-bottom: 14px; padding: 6px 12px;
+      border-radius: 999px; font-size: 0.8rem; background: var(--accent-soft);
+      border: 1px solid var(--accent); color: var(--accent-light);
+    }
+
+    .error-box {
+      padding: 11px 13px; border-radius: 10px; font-size: 0.84rem;
+      background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fca5a5; margin-bottom: 14px;
+    }
+
+    /* VIP Pass & Customer QR */
     .voucher-box {
       border: 1.5px dashed var(--accent); border-radius: 14px;
-      padding: 20px; text-align: center; background: var(--bg); margin: 16px 0;
+      padding: 18px 16px; text-align: center; background: var(--bg); margin: 16px 0;
     }
     .voucher-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.9rem; font-weight: 800; letter-spacing: 0.14em; color: var(--accent);
-      margin: 4px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.85rem; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-light);
+      margin: 4px 0 8px;
     }
+    .pass-qr-frame {
+      background: #fff; padding: 12px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin: 10px auto 12px; min-width: 184px; min-height: 184px;
+    }
+    .pass-qr-frame img, .pass-qr-frame canvas { display: block; }
+    .pass-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
     .mini-stats {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0;
     }
     .stat-tile {
       background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; text-align: center;
+      border-radius: 12px; padding: 11px 8px; text-align: center;
     }
-    .stat-num { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
-    .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-num { font-size: 1.2rem; font-weight: 800; color: var(--accent-light); }
+    .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .stars { display: flex; justify-content: center; gap: 8px; margin: 12px 0; }
+    .stars { display: flex; justify-content: center; gap: 6px; margin: 12px 0; }
     .star-btn {
-      font-size: 1.9rem; background: transparent; border: none; color: #464652; padding: 2px 6px;
+      font-size: 2rem; background: transparent; border: none; color: #464652;
+      padding: 4px 7px; border-radius: 8px; line-height: 1;
     }
-    .star-btn.active { color: var(--accent); }
+    .star-btn:hover { border-color: transparent; color: var(--accent-light); }
+    .star-btn.active { color: var(--accent-light); }
 
-    /* Admin Dashboard */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px; margin-bottom: 18px;
-    }
-    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
-    }
-    .kpi .num { font-size: 1.75rem; font-weight: 800; color: var(--text); line-height: 1.1; }
-    .kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px;
-      margin-bottom: 18px; border-bottom: 1px solid var(--border);
-    }
-    .tab-btn {
-      white-space: nowrap; background: transparent; border: 1px solid transparent;
-      color: var(--muted); padding: 9px 14px; border-radius: 10px;
-    }
-    .tab-btn.active {
-      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* QR Tab */
-    .qr-layout { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
-    @media (max-width: 720px) { .qr-layout { grid-template-columns: 1fr; } }
-    .qr-frame {
-      background: #fff; padding: 18px; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 256px; width: fit-content; margin: 0 auto;
-    }
-
-    /* Queue & Tables */
-    .queue-item {
-      border: 1px solid var(--border); background: var(--bg);
-      border-radius: 12px; padding: 14px; margin-bottom: 12px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .queue-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .queue-msg {
-      font-size: 0.86rem; color: var(--muted); background: var(--surface);
-      border-radius: 8px; padding: 10px 12px; border: 1px solid var(--border);
-      white-space: pre-wrap;
-    }
-    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--accent); }
-
-    .bc-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
-      background: var(--bg); margin-bottom: 8px; flex-wrap: wrap;
-    }
-
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-    .toolbar > input { flex: 1; min-width: 190px; }
-    .toolbar > select { width: auto; min-width: 145px; }
-
+    .divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
     .hint { font-size: 0.82rem; color: var(--muted); }
-    .note-box {
-      padding: 11px 13px; border-radius: 10px; font-size: 0.84rem;
-      background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.35);
-      color: #fcd34d; margin-bottom: 14px;
-    }
-    .invite-pill {
-      display: inline-block; margin-bottom: 12px; padding: 6px 12px;
-      border-radius: 999px; font-size: 0.8rem; background: var(--accent-soft);
-      border: 1px solid var(--accent); color: var(--accent);
-    }
 
-    /* Modal & Toast */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,.72);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
+    footer {
+      text-align: center; font-size: 0.78rem; color: var(--muted);
+      padding-top: 8px; display: flex; flex-direction: column; gap: 6px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px; width: 100%; max-width: 360px;
-    }
+    footer a { color: var(--accent-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
     #toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #1f2937; color: #fff; border: 1px solid var(--accent);
       padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
       opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 120;
+      max-width: calc(100vw - 32px); text-align: center;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
-
     .hidden { display: none !important; }
-    .print-only { display: none; }
-
-    /* Print Table Tent */
-    @media print {
-      body { background: #fff !important; color: #111 !important; }
-      header, #customerView, .kpi-grid, .tabs, #tab-qr .qr-controls, .tab-panel:not(#tab-qr), #toast, .modal-backdrop {
-        display: none !important;
-      }
-      #adminView, #tab-qr { display: block !important; }
-      .card { border: none !important; background: #fff !important; box-shadow: none !important; }
-      .qr-layout { display: block !important; text-align: center; }
-      .print-only { display: block !important; margin-bottom: 18px; color: #111; }
-      .print-brand { font-size: 2.4rem; letter-spacing: 0.25em; font-weight: 800; margin-bottom: 6px; }
-      .print-offer { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
-      .print-sub { font-size: 1rem; color: #444; }
-      .qr-frame { border: 2px solid #111; padding: 20px; }
-    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
+      <img src="./logo.png" alt="ZEMENAY Addis Ababa" class="brand-logo" id="brandLogo" />
       <div class="brand-lockup">
-        <span class="brand-name" id="brandTitle">ZEMENAY</span>
-        <span class="brand-tag" id="brandTagline">Sustainable, Size-Inclusive Wearable Art • Addis Ababa</span>
-      </div>
-      <div class="header-actions">
-        <span class="sync-pill" id="syncBadge"><span class="dot" id="syncDot"></span><span id="syncText">Connecting...</span></span>
-        <button class="btn-sm" id="staffBtn">Staff Admin</button>
-        <button class="btn-sm hidden" id="backToCustomerBtn">Customer View</button>
+        <span class="brand-name hidden" id="brandTitle">ZEMENAY</span>
+        <span class="brand-tag" id="brandTagline">Sustainable, Size-Inclusive Wearable Art</span>
       </div>
     </header>
 
-    <!-- ================= CUSTOMER QR VIEW ================= -->
-    <main id="customerView" class="wrap-narrow">
-      <div class="offer-hero">
+    <main>
+      <div id="promoBanner" class="promo-banner hidden" role="status"></div>
+
+      <section class="offer-hero" aria-label="VIP Welcome Offer">
         <div class="offer-eyebrow">VIP Welcome Offer</div>
-        <div class="offer-headline" id="offerBannerText">15% off your next piece</div>
-        <div class="offer-sub" id="offerBannerMeta">Check in once • Instant voucher valid for 14 days + birthday perks</div>
-      </div>
+        <h1 class="offer-headline" id="offerBannerText">15% off your next piece</h1>
+        <p class="offer-sub" id="offerBannerMeta">Check in once • Instant voucher valid for 14 days + birthday perks</p>
+      </section>
+
+      <section class="perks-strip" aria-label="Loyalty Perks">
+        <div class="perk-pill">
+          <strong id="milestoneTitle">5-Visit VIP Milestone</strong>
+          <span id="milestoneDesc">25% off + complimentary styling on your 5th visit</span>
+        </div>
+        <div class="perk-pill">
+          <strong>Birthday Perk</strong>
+          <span id="birthdayDesc">20% off + complimentary styling during your birthday week</span>
+        </div>
+      </section>
 
       <!-- Check-in Form -->
       <section class="card" id="checkinCard">
         <div id="refInviteBadge" class="invite-pill hidden">Invited by a friend! Referral code applied.</div>
-        <form id="checkinForm">
+        <div id="formError" class="error-box hidden" role="alert"></div>
+        <form id="checkinForm" novalidate>
           <div class="field">
             <label for="cName">Full Name *</label>
-            <input id="cName" type="text" placeholder="e.g. Selam Tesfaye" required />
+            <input id="cName" name="name" type="text" autocomplete="name" placeholder="e.g. Selam Tesfaye" required />
           </div>
           <div class="field">
             <label for="cPhone">Phone / WhatsApp Number *</label>
-            <input id="cPhone" type="tel" placeholder="e.g. 0911 22 33 44" required />
+            <input id="cPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 0911 22 33 44" required />
           </div>
           <div class="grid-2">
             <div class="field">
               <label for="cEmail">Email (optional)</label>
-              <input id="cEmail" type="email" placeholder="you@example.com" />
+              <input id="cEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
             </div>
             <div class="field">
               <label for="cTelegram">Telegram (optional)</label>
-              <input id="cTelegram" type="text" placeholder="@username" />
+              <input id="cTelegram" name="telegram" type="text" autocomplete="off" placeholder="@username" />
             </div>
           </div>
           <div class="grid-2">
             <div class="field">
               <label for="cBirthday">Birthday (for your birthday perk)</label>
-              <input id="cBirthday" type="date" />
+              <input id="cBirthday" name="birthday" type="date" autocomplete="bday" />
             </div>
             <div class="field">
               <label for="cRef">Friend's Code (optional)</label>
-              <input id="cRef" type="text" placeholder="e.g. ZEM-4821" style="text-transform:uppercase" />
+              <input id="cRef" name="referredBy" type="text" autocomplete="off" placeholder="e.g. ZEM-4K8M2" style="text-transform:uppercase" />
             </div>
           </div>
           <button type="submit" class="btn-primary btn-block" id="submitBtn">Unlock My VIP Voucher</button>
@@ -318,55 +277,69 @@
         </form>
       </section>
 
-      <!-- Instant VIP Pass (after submit) -->
-      <section class="card hidden" id="passCard">
+      <!-- Instant VIP Pass (persisted in localStorage) -->
+      <section class="card hidden" id="passCard" aria-live="polite">
         <div style="text-align:center;">
           <span class="badge badge-ok">VIP Pass Activated</span>
-          <h2 style="margin-top:10px;" id="passName">Welcome!</h2>
-          <p class="hint">Show this code on your next visit to redeem your reward.</p>
+          <h2 style="margin-top:10px;font-size:1.3rem;" id="passName">Welcome!</h2>
+          <p class="hint">Show this QR code or pass code at the counter on your visit.</p>
         </div>
 
         <div class="voucher-box">
-          <div class="offer-eyebrow">Your Reward Code</div>
-          <div class="voucher-code" id="passCode">ZEM-0000</div>
-          <div class="hint">Valid until <strong id="passExpiry">—</strong></div>
+          <div class="offer-eyebrow">Your VIP Pass Code</div>
+          <div class="voucher-code" id="passCode">ZEM-00000</div>
+          <div class="pass-qr-frame" id="passQrBox" aria-label="Your VIP pass QR code"></div>
+          <div class="hint">Welcome voucher valid until <strong id="passExpiry">—</strong></div>
+          <div class="pass-actions">
+            <button type="button" class="btn-sm" id="copyCodeBtn">Copy Code</button>
+            <button type="button" class="btn-sm" id="downloadPassQrBtn">Save QR</button>
+          </div>
         </div>
 
         <div class="mini-stats">
-          <div class="stat-tile"><div class="stat-num" id="passPoints">10</div><div class="stat-lbl">Points</div></div>
-          <div class="stat-tile"><div class="stat-num" id="passVisits">1</div><div class="stat-lbl">Visits</div></div>
-          <div class="stat-tile"><div class="stat-num" id="passRefs">0</div><div class="stat-lbl">Referrals</div></div>
+          <div class="stat-tile"><div class="stat-num" id="passPoints">10</div><div class="stat-lbl">Starting Pts</div></div>
+          <div class="stat-tile"><div class="stat-num" id="passVisits">1</div><div class="stat-lbl">Check-In</div></div>
+          <div class="stat-tile"><div class="stat-num" id="passGoal">5</div><div class="stat-lbl">VIP Goal</div></div>
         </div>
+        <p class="hint" style="text-align:center;font-size:0.76rem;">Your pass is saved on this device. Staff track your live visit count and reward redemptions at checkout.</p>
 
-        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+        <hr class="divider" />
 
-        <div style="text-align:center;">
+        <!-- Feedback (POST /feedback.json only) -->
+        <div style="text-align:center;" id="feedbackSection">
           <h3 style="font-size:1rem;">How was your experience?</h3>
-          <div class="stars" id="starRow">
-            <button type="button" class="star-btn" data-star="1">★</button>
-            <button type="button" class="star-btn" data-star="2">★</button>
-            <button type="button" class="star-btn" data-star="3">★</button>
-            <button type="button" class="star-btn" data-star="4">★</button>
-            <button type="button" class="star-btn" data-star="5">★</button>
+          <div class="stars" id="starRow" role="group" aria-label="Rate your visit from 1 to 5 stars">
+            <button type="button" class="star-btn" data-star="1" aria-label="1 star" aria-pressed="false">★</button>
+            <button type="button" class="star-btn" data-star="2" aria-label="2 stars" aria-pressed="false">★</button>
+            <button type="button" class="star-btn" data-star="3" aria-label="3 stars" aria-pressed="false">★</button>
+            <button type="button" class="star-btn" data-star="4" aria-label="4 stars" aria-pressed="false">★</button>
+            <button type="button" class="star-btn" data-star="5" aria-label="5 stars" aria-pressed="false">★</button>
           </div>
           <p class="hint" id="ratingFeedback">Tap a star to rate your visit</p>
-          <a id="reviewBtn" class="btn btn-primary btn-block hidden" style="margin-top:12px;" target="_blank" rel="noopener">Leave a Google Review</a>
-          <div id="lowRatingBox" class="hidden" style="margin-top:12px;text-align:left;">
-            <label for="reviewNoteInput">Tell us how we can make it better:</label>
-            <textarea id="reviewNoteInput" placeholder="Your note goes directly to the team..."></textarea>
-            <button type="button" class="btn-sm btn-primary" id="saveNoteBtn" style="margin-top:8px;">Send Feedback</button>
+
+          <a id="reviewBtn" class="btn btn-primary btn-block hidden" style="margin-top:12px;" target="_blank" rel="noopener noreferrer">Leave a Google Review</a>
+
+          <div id="feedbackFormBox" class="hidden" style="margin-top:12px;text-align:left;">
+            <label for="reviewNoteInput" id="reviewNoteLabel">Share a quick note (optional):</label>
+            <textarea id="reviewNoteInput" placeholder="Your note goes directly to the ZEMENAY team..."></textarea>
+            <button type="button" class="btn-sm btn-primary btn-block" id="submitFeedbackBtn" style="margin-top:10px;">Send Feedback</button>
+          </div>
+
+          <div id="feedbackDoneBox" class="hidden" style="margin-top:10px;">
+            <p class="hint" id="feedbackDoneMsg" style="color:var(--ok);"></p>
+            <button type="button" class="btn-ghost btn-sm" id="newFeedbackBtn" style="margin-top:6px;">Leave another note</button>
           </div>
         </div>
 
-        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+        <hr class="divider" />
 
         <div>
           <h3 style="font-size:0.98rem;margin-bottom:4px;">Bring a Friend</h3>
-          <p class="hint" id="passReferralDesc" style="margin-bottom:10px;">Share your link — when a friend checks in, you earn bonus loyalty points.</p>
-          <input id="refShareLink" type="text" readonly style="margin-bottom:8px;font-size:0.82rem;" />
+          <p class="hint" id="passReferralDesc" style="margin-bottom:10px;">Bring a friend — you both get 15% off your next order.</p>
+          <input id="refShareLink" type="text" readonly aria-label="Your referral invite link" style="margin-bottom:8px;font-size:0.82rem;" />
           <div class="grid-2">
             <button type="button" id="copyRefBtn" class="btn-sm">Copy Invite Link</button>
-            <a id="waRefBtn" class="btn btn-sm btn-wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <a id="waRefBtn" class="btn btn-sm btn-wa" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
           </div>
         </div>
 
@@ -374,190 +347,18 @@
       </section>
     </main>
 
-    <!-- ================= ADMIN DASHBOARD ================= -->
-    <main id="adminView" class="hidden">
-      <div class="kpi-grid">
-        <div class="kpi"><div class="num" id="kpiTotal">0</div><div class="lbl">Total VIP Customers</div></div>
-        <div class="kpi"><div class="num" id="kpiUnclaimed">0</div><div class="lbl">Unclaimed Vouchers</div></div>
-        <div class="kpi"><div class="num" id="kpiRedeemed">0</div><div class="lbl">Redeemed Vouchers</div></div>
-        <div class="kpi"><div class="num" id="kpiReferrals">0</div><div class="lbl">Friend Referrals</div></div>
-      </div>
-
-      <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="qr">QR Code</button>
-        <button class="tab-btn" data-tab="queue">Follow-Up Queue</button>
-        <button class="tab-btn" data-tab="customers">Customers &amp; Redeem</button>
-        <button class="tab-btn" data-tab="broadcast">Promo Broadcast</button>
-        <button class="tab-btn" data-tab="settings">Brand Settings</button>
-      </nav>
-
-      <!-- TAB 1: QR CODE -->
-      <section id="tab-qr" class="tab-panel active">
-        <div class="card">
-          <div class="print-only">
-            <div class="print-brand" id="printBrand">ZEMENAY</div>
-            <div class="print-offer" id="printOffer">Scan for 15% off your next piece</div>
-            <div class="print-sub" id="printSub">Join our VIP Club for instant rewards &amp; birthday perks</div>
-          </div>
-          <div class="qr-layout">
-            <div class="qr-frame" id="qrBox"></div>
-            <div class="qr-controls">
-              <h2 style="font-size:1.15rem;margin-bottom:6px;">In-Store / Packaging QR Code</h2>
-              <p class="hint" style="margin-bottom:12px;">Print this table tent for your counter or clothing tags. Customers scan once to enter their details and claim their VIP voucher.</p>
-              <div id="qrFileWarn" class="note-box hidden">
-                You are currently viewing a local file path. Host this page on GitHub Pages first so customer phones can scan and open the link.
-              </div>
-              <div class="field">
-                <label for="qrTargetInput">QR Destination URL</label>
-                <input id="qrTargetInput" type="url" />
-              </div>
-              <div class="actions-row">
-                <button type="button" class="btn-primary btn-sm" id="regenQrBtn">Update QR</button>
-                <button type="button" class="btn-sm" id="copyQrLinkBtn">Copy Link</button>
-                <button type="button" class="btn-sm" id="downloadQrBtn">Download PNG</button>
-                <button type="button" class="btn-sm" id="printQrBtn">Print Table Tent</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: FOLLOW-UP QUEUE -->
-      <section id="tab-queue" class="tab-panel">
-        <div class="card">
-          <div class="queue-head" style="margin-bottom:12px;">
-            <div>
-              <h2 style="font-size:1.15rem;">Automated Retention Queue</h2>
-              <p class="hint" id="queueCountLabel">1-tap WhatsApp, SMS, or Telegram reminders matching the workflow.</p>
-            </div>
-            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
-              <input type="checkbox" id="includeAllReminders" style="width:auto;" />
-              <span>Show all unclaimed (for testing)</span>
-            </label>
-          </div>
-          <div id="queueContainer"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: CUSTOMERS & REDEEM -->
-      <section id="tab-customers" class="tab-panel">
-        <div class="card">
-          <div class="toolbar">
-            <input id="custSearch" type="search" placeholder="Search name, phone, or ZEM-XXXX code..." />
-            <select id="custFilter">
-              <option value="all">All Customers</option>
-              <option value="unclaimed">Unclaimed Voucher</option>
-              <option value="redeemed">Redeemed</option>
-              <option value="repeat">Repeat VIPs (2+ visits)</option>
-            </select>
-            <button type="button" class="btn-sm" id="refreshBtn">Refresh</button>
-            <button type="button" class="btn-sm" id="exportCsvBtn">Export CSV</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Customer</th>
-                  <th>Voucher</th>
-                  <th>Birthday</th>
-                  <th>Stats</th>
-                  <th>Rating</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="custTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: PROMO BROADCAST -->
-      <section id="tab-broadcast" class="tab-panel">
-        <div class="card">
-          <h2 style="font-size:1.15rem;margin-bottom:6px;">Slow-Day Flash Promo Broadcast</h2>
-          <p class="hint" style="margin-bottom:14px;">Write one message to fill quiet days or announce a new drop, then tap through your customer list on WhatsApp or SMS.</p>
-          <div class="actions-row" style="margin-bottom:12px;">
-            <button type="button" class="btn-sm" id="bcTemplateSlow">Load "Slow Monday" Template</button>
-            <button type="button" class="btn-sm" id="bcTemplateDrop">Load "New Drop" Template</button>
-          </div>
-          <div class="field">
-            <label for="bcAudience">Audience</label>
-            <select id="bcAudience">
-              <option value="all">All VIP Customers</option>
-              <option value="unclaimed">Unclaimed Vouchers Only</option>
-              <option value="repeat">Repeat VIPs Only (2+ visits)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="bcText">Broadcast Message (use {name} to personalize)</label>
-            <textarea id="bcText" placeholder="Hi {name}! Today only..."></textarea>
-          </div>
-          <div class="actions-row" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary btn-sm" id="bcCopyAllBtn">Copy Message + Phone List</button>
-            <button type="button" class="btn-sm btn-ok" id="bcLogBtn">Save Broadcast to History</button>
-          </div>
-          <h3 style="font-size:0.95rem;margin-bottom:10px;">Tap-to-Send Checklist</h3>
-          <div id="bcRecipientList"></div>
-          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
-          <h3 style="font-size:0.95rem;margin-bottom:8px;">Past Broadcasts</h3>
-          <div id="bcHistoryList" class="hint">No broadcasts logged yet.</div>
-        </div>
-      </section>
-
-      <!-- TAB 5: WHITE-LABEL BRAND SETTINGS -->
-      <section id="tab-settings" class="tab-panel">
-        <div class="card">
-          <h2 style="font-size:1.15rem;margin-bottom:6px;">White-Label Brand Settings</h2>
-          <p class="hint" style="margin-bottom:16px;">Change these fields anytime to rebrand this entire app for another business—just swap the name, offer, color, and Firebase URL.</p>
-          <div class="grid-2">
-            <div class="field"><label for="setBrand">Brand Name</label><input id="setBrand" type="text" /></div>
-            <div class="field"><label for="setTagline">Tagline</label><input id="setTagline" type="text" /></div>
-            <div class="field"><label for="setCity">City / Location</label><input id="setCity" type="text" /></div>
-            <div class="field"><label for="setWebsite">Website</label><input id="setWebsite" type="url" /></div>
-            <div class="field"><label for="setAccent">Accent Color</label><input id="setAccent" type="color" style="height:44px;padding:4px;" /></div>
-            <div class="field"><label for="setPrefix">Voucher Code Prefix (e.g. ZEM)</label><input id="setPrefix" type="text" maxlength="5" style="text-transform:uppercase" /></div>
-            <div class="field"><label for="setWelcome">Welcome Offer</label><input id="setWelcome" type="text" /></div>
-            <div class="field"><label for="setDays">Voucher Validity (Days)</label><input id="setDays" type="number" min="1" max="365" /></div>
-            <div class="field"><label for="setBirthday">Birthday Offer</label><input id="setBirthday" type="text" /></div>
-            <div class="field"><label for="setReferral">Bring-a-Friend Offer</label><input id="setReferral" type="text" /></div>
-            <div class="field"><label for="setReviewUrl">Google Review Link</label><input id="setReviewUrl" type="url" /></div>
-            <div class="field"><label for="setPoints">Loyalty Points per Visit</label><input id="setPoints" type="number" min="1" max="500" /></div>
-            <div class="field"><label for="setPin">Staff Admin PIN (UI only)</label><input id="setPin" type="text" maxlength="10" /></div>
-            <div class="field"><label for="setFirebaseUrl">Firebase Realtime DB URL</label><input id="setFirebaseUrl" type="url" /></div>
-          </div>
-          <div class="actions-row" style="margin-top:8px;">
-            <button type="button" class="btn-primary" id="saveSettingsBtn">Save Brand Settings</button>
-            <span class="hint" id="settingsStatus"></span>
-          </div>
-        </div>
-      </section>
-    </main>
+    <footer id="brandFooter">
+      <div class="footer-links" id="contactLinks"></div>
+      <div id="footerCopy">ZEMENAY • Addis Ababa</div>
+    </footer>
   </div>
 
-  <!-- Staff PIN Modal -->
-  <div class="modal-backdrop" id="pinModal">
-    <div class="modal">
-      <h2 style="font-size:1.15rem;margin-bottom:6px;">Staff Admin Login</h2>
-      <p class="hint" style="margin-bottom:14px;">Default PIN is <strong>2026</strong> (changeable in Brand Settings).</p>
-      <div class="field">
-        <label for="pinInput">Enter PIN</label>
-        <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" />
-      </div>
-      <p id="pinError" class="hidden" style="color:var(--danger);font-size:0.82rem;margin-bottom:10px;">Incorrect PIN. Try again.</p>
-      <div class="actions-row">
-        <button type="button" class="btn-primary" id="pinSubmitBtn" style="flex:1;">Unlock</button>
-        <button type="button" id="pinCancelBtn">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const STORAGE_CFG = "zemenay_vip_cfg_v1";
-      const STORAGE_CUST = "zemenay_vip_cust_v1";
-      const STORAGE_BC = "zemenay_vip_bc_v1";
+      const DATABASE_URL = "https://zemenay-vip-default-rtdb.firebaseio.com";
+      const STORAGE_CFG = "zemenay_vip_cfg_v2";
       const STORAGE_MY_PASS = "zemenay_vip_mypass_v1";
 
       const DEFAULT_CONFIG = {
@@ -565,7 +366,7 @@
         tagline: "Sustainable, Size-Inclusive Wearable Art",
         city: "Addis Ababa",
         website: "https://zemenay.com",
-        accent: "#c8a25e",
+        accent: "#c01e26",
         voucherPrefix: "ZEM",
         welcomeOffer: "15% off your next piece",
         voucherDays: 14,
@@ -573,17 +374,18 @@
         referralOffer: "Bring a friend — you both get 15% off your next order",
         reviewUrl: "https://g.page/r/",
         pointsPerVisit: 10,
-        staffPin: "2026",
-        firebaseUrl: "https://zemenay-vip-default-rtdb.firebaseio.com"
+        rewardMilestoneVisits: 5,
+        rewardMilestoneLabel: "25% off + complimentary styling on your 5th visit",
+        promoBanner: "",
+        contactPhone: "",
+        contactEmail: ""
       };
 
       const state = {
         config: { ...DEFAULT_CONFIG },
-        customers: {},
-        broadcasts: {},
-        online: false,
-        bcSentIds: new Set(),
-        activePassId: null
+        activePass: null,
+        selectedRating: 0,
+        feedbackSentForSelection: false
       };
 
       const $ = (id) => document.getElementById(id);
@@ -593,241 +395,324 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toast._t);
-        toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+        toast._t = setTimeout(() => el.classList.remove("show"), 2800);
       }
 
-      function esc(str) {
-        return String(str ?? "").replace(/[&<>"']/g, (c) => (
-          { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
-        ));
-      }
-
-      function hexToRgba(hex, a) {
-        const h = (hex || "#c8a25e").replace("#", "");
-        if (h.length !== 6) return `rgba(200,162,94,${a})`;
+      function hexToRgba(hex, alpha) {
+        const h = String(hex || "#c01e26").replace("#", "").trim();
+        if (!/^[0-9a-fA-F]{6}$/.test(h)) return `rgba(192,30,38,${alpha})`;
         const r = parseInt(h.slice(0, 2), 16);
         const g = parseInt(h.slice(2, 4), 16);
         const b = parseInt(h.slice(4, 6), 16);
-        return `rgba(${r},${g},${b},${a})`;
+        return `rgba(${r},${g},${b},${alpha})`;
       }
 
-      function fbEndpoint(path) {
-        const base = (state.config.firebaseUrl || "").trim().replace(/\/+$/, "");
-        return base ? `${base}/${path}.json` : "";
+      function accentLightHex(hex) {
+        const h = String(hex || "#c01e26").replace("#", "").trim();
+        if (!/^[0-9a-fA-F]{6}$/.test(h)) return "#e5484d";
+        const r = Math.min(255, Math.round(parseInt(h.slice(0, 2), 16) + (255 - parseInt(h.slice(0, 2), 16)) * 0.24));
+        const g = Math.min(255, Math.round(parseInt(h.slice(2, 4), 16) + (255 - parseInt(h.slice(2, 4), 16)) * 0.18));
+        const b = Math.min(255, Math.round(parseInt(h.slice(4, 6), 16) + (255 - parseInt(h.slice(4, 6), 16)) * 0.18));
+        return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
       }
 
-      function normalizePhone(raw) {
-        let s = String(raw || "").replace(/[^\d+]/g, "");
-        if (s.startsWith("+")) s = s.slice(1);
-        if (s.startsWith("00")) s = s.slice(2);
-        if (s.startsWith("0") && s.length === 10) s = "251" + s.slice(1);
-        return s.replace(/\D/g, "");
-      }
-
-      function waUrl(phone, text) {
-        const p = normalizePhone(phone);
-        return `https://wa.me/${p}?text=${encodeURIComponent(text)}`;
-      }
-
-      function smsUrl(phone, text) {
-        const p = normalizePhone(phone);
-        return `sms:+${p}?body=${encodeURIComponent(text)}`;
-      }
-
-      function tgUrl(handle) {
-        const h = String(handle || "").trim().replace(/^@/, "");
-        return h ? `https://t.me/${encodeURIComponent(h)}` : "";
-      }
-
-      function copyText(txt, label) {
-        navigator.clipboard.writeText(txt).then(
-          () => toast(label || "Copied!"),
-          () => {
-            const ta = document.createElement("textarea");
-            ta.value = txt; document.body.appendChild(ta); ta.select();
-            document.execCommand("copy"); ta.remove();
-            toast(label || "Copied!");
-          }
-        );
+      function contrastInk(hex) {
+        const h = String(hex || "#c01e26").replace("#", "").trim();
+        if (!/^[0-9a-fA-F]{6}$/.test(h)) return "#ffffff";
+        const r = parseInt(h.slice(0, 2), 16);
+        const g = parseInt(h.slice(2, 4), 16);
+        const b = parseInt(h.slice(4, 6), 16);
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        return yiq >= 155 ? "#111111" : "#ffffff";
       }
 
       function fmtDate(iso) {
         if (!iso) return "—";
         const d = new Date(iso);
-        return isNaN(d) ? "—" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-      }
-
-      function daysSince(iso) {
-        if (!iso) return 0;
-        return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-      }
-
-      function daysUntilBirthday(bday) {
-        if (!bday || !/^\d{4}-\d{2}-\d{2}$/.test(bday)) return null;
-        const [, mm, dd] = bday.split("-").map(Number);
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        let next = new Date(now.getFullYear(), mm - 1, dd);
-        if (next < today) next = new Date(now.getFullYear() + 1, mm - 1, dd);
-        return Math.round((next - today) / 86400000);
-      }
-
-      function makeVoucherCode() {
-        const existing = new Set(Object.values(state.customers).map((c) => c.code));
-        const pfx = (state.config.voucherPrefix || "VIP").toUpperCase().replace(/[^A-Z0-9]/g, "") || "VIP";
-        let code = "";
-        do {
-          code = `${pfx}-${Math.floor(1000 + Math.random() * 9000)}`;
-        } while (existing.has(code));
-        return code;
+        return isNaN(d.getTime())
+          ? "—"
+          : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
       }
 
       function baseCustomerUrl() {
-        return location.origin === "null" ? location.href.split("?")[0] : `${location.origin}${location.pathname}`;
+        if (location.origin === "null") return location.href.split("?")[0];
+        return `${location.origin}${location.pathname}`;
       }
 
-      function setSyncStatus(mode, text) {
-        const dot = $("syncDot");
-        dot.className = "dot" + (mode === "live" ? " live" : mode === "err" ? " err" : "");
-        $("syncText").textContent = text;
+      function copyText(txt, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(
+            () => toast(label || "Copied!"),
+            () => fallbackCopy(txt, label)
+          );
+        } else {
+          fallbackCopy(txt, label);
+        }
       }
 
-      /* ---------- Storage & Firebase Sync ---------- */
-      function loadCache() {
+      function fallbackCopy(txt, label) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); toast(label || "Copied!"); } catch (_) {}
+        ta.remove();
+      }
+
+      function makeVoucherCode() {
+        const pfx = (state.config.voucherPrefix || "ZEM").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5) || "ZEM";
+        const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const bytes = new Uint8Array(5);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+        }
+        let suffix = "";
+        for (let i = 0; i < bytes.length; i++) {
+          suffix += alphabet[bytes[i] % alphabet.length];
+        }
+        return `${pfx}-${suffix}`;
+      }
+
+      /* ---------- Public Config (GET /config.json only) ---------- */
+      function normalizeAccent(color) {
+        const c = String(color || "").trim().toLowerCase();
+        if (!c || c === "#c8a25e") return "#c01e26";
+        return c;
+      }
+
+      function loadCachedConfig() {
         try {
-          const c = JSON.parse(localStorage.getItem(STORAGE_CFG) || "null");
-          if (c) state.config = { ...DEFAULT_CONFIG, ...c };
-          state.customers = JSON.parse(localStorage.getItem(STORAGE_CUST) || "{}") || {};
-          state.broadcasts = JSON.parse(localStorage.getItem(STORAGE_BC) || "{}") || {};
+          const cached = JSON.parse(localStorage.getItem(STORAGE_CFG) || "null");
+          if (cached && typeof cached === "object") {
+            state.config = { ...DEFAULT_CONFIG, ...cached, accent: normalizeAccent(cached.accent) };
+          }
         } catch (_) {}
       }
 
-      function saveCache() {
-        localStorage.setItem(STORAGE_CFG, JSON.stringify(state.config));
-        localStorage.setItem(STORAGE_CUST, JSON.stringify(state.customers));
-        localStorage.setItem(STORAGE_BC, JSON.stringify(state.broadcasts));
-      }
-
-      async function syncFromCloud() {
-        const url = fbEndpoint("customers");
-        if (!url) { setSyncStatus("err", "No Firebase URL"); return; }
+      async function fetchPublicConfig() {
         try {
-          const [rCfg, rCust, rBc] = await Promise.all([
-            fetch(fbEndpoint("config")),
-            fetch(fbEndpoint("customers")),
-            fetch(fbEndpoint("broadcasts"))
-          ]);
-          if (!rCust.ok) throw new Error("HTTP " + rCust.status);
-          const cfg = await rCfg.json();
-          const cust = await rCust.json();
-          const bc = await rBc.json();
-          if (cfg && typeof cfg === "object") {
-            state.config = { ...DEFAULT_CONFIG, ...cfg, firebaseUrl: state.config.firebaseUrl };
+          const res = await fetch(`${DATABASE_URL}/config.json`, { cache: "no-store" });
+          if (!res.ok) return;
+          const remote = await res.json();
+          if (remote && typeof remote === "object") {
+            // Merge safely while ignoring any legacy private fields
+            const { staffPin, ...safeRemote } = remote;
+            state.config = {
+              ...DEFAULT_CONFIG,
+              ...safeRemote,
+              accent: normalizeAccent(safeRemote.accent)
+            };
+            try { localStorage.setItem(STORAGE_CFG, JSON.stringify(state.config)); } catch (_) {}
+            applyBranding();
+            if (state.activePass) updatePassBranding();
           }
-          state.customers = (cust && typeof cust === "object") ? cust : {};
-          state.broadcasts = (bc && typeof bc === "object") ? bc : {};
-          state.online = true;
-          saveCache();
-          setSyncStatus("live", "Live Firebase");
-        } catch (err) {
-          state.online = false;
-          setSyncStatus("err", "Offline / Local");
+        } catch (_) {
+          // Use cached / DEFAULT_CONFIG fallback silently
         }
-        applyBranding();
-        renderAllAdmin();
       }
 
-      /* ---------- Branding ---------- */
       function applyBranding() {
         const cfg = state.config;
-        document.documentElement.style.setProperty("--accent", cfg.accent || "#c8a25e");
-        document.documentElement.style.setProperty("--accent-soft", hexToRgba(cfg.accent, 0.14));
-        document.title = `${cfg.brandName} — VIP Loyalty & Retention`;
+        const accent = cfg.accent || "#c01e26";
+        document.documentElement.style.setProperty("--accent", accent);
+        document.documentElement.style.setProperty("--accent-light", accentLightHex(accent));
+        document.documentElement.style.setProperty("--accent-soft", hexToRgba(accent, 0.15));
+        document.documentElement.style.setProperty("--btn-ink", contrastInk(accent));
+        document.body.style.background = `radial-gradient(circle at top center, ${hexToRgba(accent, 0.15)} 0%, var(--bg) 44%)`;
+
+        document.title = `${cfg.brandName} — VIP Loyalty Club`;
         $("brandTitle").textContent = cfg.brandName;
-        $("brandTagline").textContent = `${cfg.tagline}${cfg.city ? " • " + cfg.city : ""}`;
+        const logoImg = $("brandLogo");
+        const isZemenay = String(cfg.brandName || "").trim().toUpperCase() === "ZEMENAY";
+        if (isZemenay && !logoImg.dataset.broken) {
+          logoImg.classList.remove("hidden");
+          $("brandTitle").classList.add("hidden");
+          $("brandTagline").textContent = cfg.tagline || "";
+        } else {
+          logoImg.classList.add("hidden");
+          $("brandTitle").classList.remove("hidden");
+          $("brandTagline").textContent = `${cfg.tagline}${cfg.city ? " • " + cfg.city : ""}`;
+        }
         $("offerBannerText").textContent = cfg.welcomeOffer;
         $("offerBannerMeta").textContent = `Check in once • Instant voucher valid for ${cfg.voucherDays} days + birthday perks`;
-        $("printBrand").textContent = cfg.brandName;
-        $("printOffer").textContent = `Scan for ${cfg.welcomeOffer}`;
-        $("printSub").textContent = `Join the ${cfg.brandName} VIP Club for instant rewards & birthday perks`;
-        $("passReferralDesc").textContent = cfg.referralOffer;
 
-        $("setBrand").value = cfg.brandName || "";
-        $("setTagline").value = cfg.tagline || "";
-        $("setCity").value = cfg.city || "";
-        $("setWebsite").value = cfg.website || "";
-        $("setAccent").value = cfg.accent || "#c8a25e";
-        $("setPrefix").value = cfg.voucherPrefix || "ZEM";
-        $("setWelcome").value = cfg.welcomeOffer || "";
-        $("setDays").value = cfg.voucherDays || 14;
-        $("setBirthday").value = cfg.birthdayOffer || "";
-        $("setReferral").value = cfg.referralOffer || "";
-        $("setReviewUrl").value = cfg.reviewUrl || "";
-        $("setPoints").value = cfg.pointsPerVisit || 10;
-        $("setPin").value = cfg.staffPin || "2026";
-        $("setFirebaseUrl").value = cfg.firebaseUrl || "";
+        const bannerEl = $("promoBanner");
+        const bannerTxt = String(cfg.promoBanner || "").trim();
+        if (bannerTxt) {
+          bannerEl.textContent = "";
+          const strong = document.createElement("strong");
+          strong.textContent = "VIP Notice: ";
+          bannerEl.appendChild(strong);
+          bannerEl.appendChild(document.createTextNode(bannerTxt));
+          bannerEl.classList.remove("hidden");
+        } else {
+          bannerEl.classList.add("hidden");
+        }
+
+        const milestoneVisits = Math.max(2, Number(cfg.rewardMilestoneVisits) || 5);
+        $("milestoneTitle").textContent = `${milestoneVisits}-Visit VIP Milestone`;
+        $("milestoneDesc").textContent = cfg.rewardMilestoneLabel || `Special VIP reward after ${milestoneVisits} visits`;
+        $("birthdayDesc").textContent = cfg.birthdayOffer || DEFAULT_CONFIG.birthdayOffer;
+        $("passReferralDesc").textContent = cfg.referralOffer || DEFAULT_CONFIG.referralOffer;
+        $("passGoal").textContent = `${milestoneVisits} visits`;
+
+        // Footer contact info
+        const links = $("contactLinks");
+        links.textContent = "";
+        if (cfg.website) {
+          const a = document.createElement("a");
+          a.href = cfg.website;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = cfg.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
+          links.appendChild(a);
+        }
+        if (cfg.contactPhone) {
+          const a = document.createElement("a");
+          a.href = `tel:${cfg.contactPhone.replace(/[^\d+]/g, "")}`;
+          a.textContent = cfg.contactPhone;
+          links.appendChild(a);
+        }
+        if (cfg.contactEmail) {
+          const a = document.createElement("a");
+          a.href = `mailto:${cfg.contactEmail}`;
+          a.textContent = cfg.contactEmail;
+          links.appendChild(a);
+        }
+        $("footerCopy").textContent = `${cfg.brandName}${cfg.city ? " • " + cfg.city : ""}`;
       }
 
-      /* ---------- Customer View ---------- */
-      function showPass(id, data) {
-        state.activePassId = id;
-        localStorage.setItem(STORAGE_MY_PASS, JSON.stringify({ id, data }));
-        $("checkinCard").classList.add("hidden");
-        $("passCard").classList.remove("hidden");
-        $("passName").textContent = `Welcome, ${data.name}!`;
-        $("passCode").textContent = data.code;
-        $("passExpiry").textContent = fmtDate(data.expiresAt);
-        $("passPoints").textContent = data.points ?? state.config.pointsPerVisit;
-        $("passVisits").textContent = data.visits ?? 1;
-        $("passRefs").textContent = data.referralsCount ?? 0;
+      /* ---------- Customer Pass & QR Display ---------- */
+      function renderPassQr(code) {
+        const box = $("passQrBox");
+        box.textContent = "";
+        if (!code) return;
+        if (typeof QRCode === "undefined") {
+          const fallback = document.createElement("p");
+          fallback.className = "hint";
+          fallback.style.color = "#111";
+          fallback.style.padding = "8px";
+          fallback.textContent = `Show code ${code} at counter`;
+          box.appendChild(fallback);
+          return;
+        }
+        new QRCode(box, {
+          text: code,
+          width: 168,
+          height: 168,
+          colorDark: "#111111",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
 
+      function updatePassBranding() {
+        if (!state.activePass || !state.activePass.data) return;
+        const data = state.activePass.data;
         const refLink = `${baseCustomerUrl()}?ref=${encodeURIComponent(data.code)}`;
         $("refShareLink").value = refLink;
         $("waRefBtn").href = `https://wa.me/?text=${encodeURIComponent(
           `Join me at ${state.config.brandName}! Use my code ${data.code} to unlock ${state.config.welcomeOffer}: ${refLink}`
         )}`;
-        paintStars(data.rating || 0);
+        if (state.config.reviewUrl) {
+          $("reviewBtn").href = state.config.reviewUrl;
+        }
+        const milestoneVisits = Math.max(2, Number(state.config.rewardMilestoneVisits) || 5);
+        $("passGoal").textContent = `${milestoneVisits} visits`;
       }
 
-      function paintStars(rating) {
-        document.querySelectorAll(".star-btn").forEach((b) => {
-          b.classList.toggle("active", Number(b.dataset.star) <= rating);
+      function savePassLocal(passObj) {
+        state.activePass = passObj;
+        try {
+          localStorage.setItem(STORAGE_MY_PASS, JSON.stringify(passObj));
+        } catch (_) {}
+      }
+
+      function showPass(passObj) {
+        const data = passObj.data || {};
+        savePassLocal(passObj);
+
+        $("checkinCard").classList.add("hidden");
+        $("passCard").classList.remove("hidden");
+        $("passName").textContent = `Welcome, ${data.name || "VIP"}!`;
+        $("passCode").textContent = data.code || "—";
+        $("passExpiry").textContent = fmtDate(data.expiresAt);
+        $("passPoints").textContent = data.points ?? state.config.pointsPerVisit;
+        $("passVisits").textContent = data.visits ?? 1;
+
+        updatePassBranding();
+        renderPassQr(data.code);
+
+        if (passObj.feedbackSubmitted) {
+          state.selectedRating = passObj.lastRating || 0;
+          state.feedbackSentForSelection = true;
+          paintStars(state.selectedRating, true);
+        } else {
+          state.selectedRating = 0;
+          state.feedbackSentForSelection = false;
+          paintStars(0, false);
+        }
+      }
+
+      function paintStars(rating, alreadySubmitted) {
+        document.querySelectorAll(".star-btn").forEach((btn) => {
+          const val = Number(btn.dataset.star);
+          const active = val <= rating;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(val === rating));
         });
+
+        const hasReviewUrl = Boolean(state.config.reviewUrl && state.config.reviewUrl.trim());
+        $("reviewBtn").href = state.config.reviewUrl || "https://g.page/r/";
+
         if (!rating) {
           $("ratingFeedback").textContent = "Tap a star to rate your visit";
           $("reviewBtn").classList.add("hidden");
-          $("lowRatingBox").classList.add("hidden");
-        } else if (rating >= 4) {
+          $("feedbackFormBox").classList.add("hidden");
+          $("feedbackDoneBox").classList.add("hidden");
+          return;
+        }
+
+        if (alreadySubmitted) {
+          $("ratingFeedback").textContent = rating >= 4
+            ? "Thank you for loving ZEMENAY!"
+            : "Thank you for sharing your honest feedback.";
+          $("reviewBtn").classList.toggle("hidden", !(rating >= 4 && hasReviewUrl));
+          $("feedbackFormBox").classList.add("hidden");
+          $("feedbackDoneMsg").textContent = `Your ${rating}/5 rating was sent to our team.`;
+          $("feedbackDoneBox").classList.remove("hidden");
+          return;
+        }
+
+        $("feedbackDoneBox").classList.add("hidden");
+        $("feedbackFormBox").classList.remove("hidden");
+
+        if (rating >= 4) {
           $("ratingFeedback").textContent = "Thank you! Would you mind sharing that on Google?";
-          $("reviewBtn").href = state.config.reviewUrl || "https://g.page/r/";
-          $("reviewBtn").classList.remove("hidden");
-          $("lowRatingBox").classList.add("hidden");
+          $("reviewNoteLabel").textContent = "Add a quick note for our team (optional):";
+          $("reviewNoteInput").placeholder = "What did you love most today?";
+          $("submitFeedbackBtn").textContent = "Submit Rating";
+          $("reviewBtn").classList.toggle("hidden", !hasReviewUrl);
         } else {
-          $("ratingFeedback").textContent = "Sorry it wasn't perfect — tell us what happened.";
+          $("ratingFeedback").textContent = "Sorry it wasn't perfect — tell us how we can make it better.";
+          $("reviewNoteLabel").textContent = "Tell us what happened (goes directly to our team):";
+          $("reviewNoteInput").placeholder = "Share any details so we can make it right...";
+          $("submitFeedbackBtn").textContent = "Send Feedback";
           $("reviewBtn").classList.add("hidden");
-          $("lowRatingBox").classList.remove("hidden");
         }
       }
 
-      async function patchCustomer(id, patch) {
-        if (state.customers[id]) Object.assign(state.customers[id], patch);
-        saveCache();
-        try {
-          const res = await fetch(fbEndpoint(`customers/${id}`), {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(patch)
-          });
-          if (res.ok) setSyncStatus("live", "Live Firebase");
-        } catch (_) {
-          setSyncStatus("err", "Saved locally");
-        }
-      }
-
+      /* ---------- Register Check-In (POST /customers.json only) ---------- */
       $("checkinForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const btn = $("submitBtn");
-        btn.disabled = true; btn.textContent = "Creating your pass...";
+        const errBox = $("formError");
+        errBox.classList.add("hidden");
+
         const name = $("cName").value.trim();
         const phone = $("cPhone").value.trim();
         const email = $("cEmail").value.trim();
@@ -835,481 +720,216 @@
         const birthday = $("cBirthday").value;
         const refCode = $("cRef").value.trim().toUpperCase();
 
+        if (!name || !phone) {
+          errBox.textContent = "Please enter your full name and phone number.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        const btn = $("submitBtn");
+        btn.disabled = true;
+        btn.textContent = "Creating your pass...";
+
         const now = new Date();
+        const nowIso = now.toISOString();
         const days = Math.max(1, Number(state.config.voucherDays) || 14);
         const expires = new Date(now.getTime() + days * 86400000);
         const code = makeVoucherCode();
 
         const record = {
-          name, phone, email, telegram, birthday,
-          code, referredBy: refCode,
-          createdAt: now.toISOString(),
+          name,
+          phone,
+          email,
+          telegram,
+          birthday,
+          code,
+          referredBy: refCode,
+          createdAt: nowIso,
+          lastVisit: nowIso,
           expiresAt: expires.toISOString(),
-          redeemed: false, redeemedAt: "",
+          redeemed: false,
+          redeemedAt: "",
           visits: 1,
           points: Number(state.config.pointsPerVisit) || 10,
           referralsCount: 0,
-          rating: 0, reviewNote: "",
+          rewardsRedeemed: 0,
+          rating: 0,
+          reviewNote: "",
+          staffNotes: "",
           actions: { reviewSent: false, birthdaySent: false, reminder7Sent: false }
         };
 
-        let newId = "local_" + Date.now();
         try {
-          const res = await fetch(fbEndpoint("customers"), {
+          const res = await fetch(`${DATABASE_URL}/customers.json`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(record)
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const json = await res.json();
-          if (json && json.name) newId = json.name;
-          state.online = true;
-          setSyncStatus("live", "Live Firebase");
+          const newId = (json && json.name) ? json.name : ("pass_" + Date.now());
+
+          showPass({
+            id: newId,
+            data: record,
+            feedbackSubmitted: false,
+            lastRating: 0
+          });
+          toast("VIP Pass created!");
         } catch (_) {
-          state.online = false;
-          setSyncStatus("err", "Saved locally");
+          errBox.textContent = "Could not connect to save your VIP pass. Please check your internet connection and try again.";
+          errBox.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Unlock My VIP Voucher";
         }
-
-        state.customers[newId] = record;
-
-        // Credit referrer if valid code entered
-        if (refCode) {
-          const match = Object.entries(state.customers).find(
-            ([id, c]) => id !== newId && String(c.code || "").toUpperCase() === refCode
-          );
-          if (match) {
-            const [refId, refCust] = match;
-            const bonus = Number(state.config.pointsPerVisit) || 10;
-            await patchCustomer(refId, {
-              referralsCount: (refCust.referralsCount || 0) + 1,
-              points: (refCust.points || 0) + bonus
-            });
-          }
-        }
-
-        saveCache();
-        showPass(newId, record);
-        btn.disabled = false; btn.textContent = "Unlock My VIP Voucher";
-        toast("VIP Pass created!");
       });
 
-      $("starRow").addEventListener("click", async (e) => {
-        const b = e.target.closest(".star-btn");
-        if (!b || !state.activePassId) return;
-        const star = Number(b.dataset.star);
-        paintStars(star);
-        const cached = JSON.parse(localStorage.getItem(STORAGE_MY_PASS) || "null");
-        if (cached) { cached.data.rating = star; localStorage.setItem(STORAGE_MY_PASS, JSON.stringify(cached)); }
-        await patchCustomer(state.activePassId, { rating: star });
-        toast(`Thanks for rating ${star}/5!`);
-      });
+      /* ---------- Submit Feedback (POST /feedback.json only) ---------- */
+      async function sendFeedback(keepalive) {
+        if (!state.activePass || !state.activePass.data || !state.selectedRating) return false;
+        const passData = state.activePass.data;
+        const comment = $("reviewNoteInput").value.trim();
 
-      $("saveNoteBtn").addEventListener("click", async () => {
-        const note = $("reviewNoteInput").value.trim();
-        if (!note || !state.activePassId) return;
-        await patchCustomer(state.activePassId, { reviewNote: note });
+        const payload = {
+          code: passData.code,
+          rating: state.selectedRating,
+          createdAt: new Date().toISOString(),
+          comment,
+          name: passData.name || "",
+          phone: passData.phone || ""
+        };
+
+        const res = await fetch(`${DATABASE_URL}/feedback.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: Boolean(keepalive)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        state.feedbackSentForSelection = true;
         $("reviewNoteInput").value = "";
-        toast("Feedback sent to our team.");
+        savePassLocal({
+          ...state.activePass,
+          feedbackSubmitted: true,
+          lastRating: state.selectedRating
+        });
+        paintStars(state.selectedRating, true);
+        return true;
+      }
+
+      $("starRow").addEventListener("click", (e) => {
+        const b = e.target.closest(".star-btn");
+        if (!b || !state.activePass) return;
+        state.selectedRating = Number(b.dataset.star);
+        state.feedbackSentForSelection = false;
+        paintStars(state.selectedRating, false);
       });
 
-      $("copyRefBtn").addEventListener("click", () => copyText($("refShareLink").value, "Invite link copied!"));
+      $("submitFeedbackBtn").addEventListener("click", async () => {
+        if (!state.selectedRating) return;
+        const btn = $("submitFeedbackBtn");
+        btn.disabled = true;
+        const prevText = btn.textContent;
+        btn.textContent = "Sending...";
+        try {
+          await sendFeedback(false);
+          toast(`Thanks for rating ${state.selectedRating}/5!`);
+        } catch (_) {
+          toast("Could not send feedback. Please try again.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      });
+
+      $("reviewBtn").addEventListener("click", () => {
+        if (state.selectedRating >= 4 && !state.feedbackSentForSelection) {
+          sendFeedback(true).catch(() => {});
+        }
+      });
+
+      $("newFeedbackBtn").addEventListener("click", () => {
+        state.selectedRating = 0;
+        state.feedbackSentForSelection = false;
+        $("reviewNoteInput").value = "";
+        paintStars(0, false);
+      });
+
+      /* ---------- Pass Utilities ---------- */
+      $("copyCodeBtn").addEventListener("click", () => {
+        const code = state.activePass?.data?.code;
+        if (code) copyText(code, "VIP code copied!");
+      });
+
+      $("downloadPassQrBtn").addEventListener("click", () => {
+        const canvas = $("passQrBox").querySelector("canvas");
+        const img = $("passQrBox").querySelector("img");
+        const url = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+        if (!url) return toast("QR code is not ready yet.");
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${(state.activePass?.data?.code || "zemenay-vip").toLowerCase()}-pass-qr.png`;
+        a.click();
+      });
+
+      $("copyRefBtn").addEventListener("click", () => {
+        copyText($("refShareLink").value, "Invite link copied!");
+      });
+
       $("newCustomerReset").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_MY_PASS);
-        state.activePassId = null;
+        if (!confirm("Switch to register a different customer? Your current pass will be cleared from this device.")) return;
+        try { localStorage.removeItem(STORAGE_MY_PASS); } catch (_) {}
+        state.activePass = null;
+        state.selectedRating = 0;
+        state.feedbackSentForSelection = false;
         $("checkinForm").reset();
+        $("formError").classList.add("hidden");
         $("passCard").classList.add("hidden");
         $("checkinCard").classList.remove("hidden");
       });
 
-      /* ---------- Admin Navigation & PIN ---------- */
-      $("staffBtn").addEventListener("click", () => {
-        $("pinError").classList.add("hidden");
-        $("pinInput").value = "";
-        $("pinModal").classList.add("open");
-        setTimeout(() => $("pinInput").focus(), 50);
-      });
-      $("pinCancelBtn").addEventListener("click", () => $("pinModal").classList.remove("open"));
-      $("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("pinSubmitBtn").click(); });
-      $("pinSubmitBtn").addEventListener("click", async () => {
-        if ($("pinInput").value.trim() === String(state.config.staffPin || "2026")) {
-          $("pinModal").classList.remove("open");
-          openAdmin();
-        } else {
-          $("pinError").classList.remove("hidden");
-        }
-      });
-
-      async function openAdmin() {
-        $("customerView").classList.add("hidden");
-        $("adminView").classList.remove("hidden");
-        $("staffBtn").classList.add("hidden");
-        $("backToCustomerBtn").classList.remove("hidden");
-        if (!$("qrTargetInput").value) $("qrTargetInput").value = baseCustomerUrl();
-        renderQR();
-        await syncFromCloud();
-      }
-
-      $("backToCustomerBtn").addEventListener("click", () => {
-        $("adminView").classList.add("hidden");
-        $("customerView").classList.remove("hidden");
-        $("backToCustomerBtn").classList.add("hidden");
-        $("staffBtn").classList.remove("hidden");
-      });
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          $("tab-" + btn.dataset.tab).classList.add("active");
-          if (btn.dataset.tab === "qr") renderQR();
-        });
-      });
-
-      /* ---------- Tab 1: QR ---------- */
-      function renderQR() {
-        const target = ($("qrTargetInput").value || baseCustomerUrl()).trim();
-        $("qrFileWarn").classList.toggle("hidden", !target.startsWith("file:"));
-        const box = $("qrBox");
-        box.innerHTML = "";
-        if (typeof QRCode === "undefined") {
-          box.innerHTML = `<p class="hint" style="color:#111;text-align:center;">QR library blocked offline.<br>Link:<br>${esc(target)}</p>`;
-          return;
-        }
-        new QRCode(box, { text: target, width: 220, height: 220, colorDark: "#111111", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
-      }
-      $("regenQrBtn").addEventListener("click", renderQR);
-      $("copyQrLinkBtn").addEventListener("click", () => copyText($("qrTargetInput").value, "Customer URL copied!"));
-      $("printQrBtn").addEventListener("click", () => window.print());
-      $("downloadQrBtn").addEventListener("click", () => {
-        const canvas = $("qrBox").querySelector("canvas");
-        const img = $("qrBox").querySelector("img");
-        const url = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
-        if (!url) return toast("QR not ready yet");
-        const a = document.createElement("a");
-        a.href = url; a.download = `${(state.config.brandName || "vip").toLowerCase().replace(/\s+/g, "-")}-qr.png`;
-        a.click();
-      });
-
-      /* ---------- Tab 2: Retention Queue ---------- */
-      function buildQueueItems() {
-        const showAll = $("includeAllReminders").checked;
-        const cfg = state.config;
-        const items = [];
-        Object.entries(state.customers).forEach(([id, c]) => {
-          const actions = c.actions || {};
-          const age = daysSince(c.createdAt);
-          const bdayDays = daysUntilBirthday(c.birthday);
-
-          if (!c.redeemed && !actions.reminder7Sent && (age >= 7 || showAll)) {
-            items.push({
-              id, c, type: "reminder7Sent", label: age >= 7 ? "7-Day Unclaimed Reminder" : `Unclaimed (${age}d ago)`,
-              badge: "badge-warn",
-              msg: `Hi ${c.name}! We still owe you your ${cfg.brandName} reward: ${cfg.welcomeOffer}. Show code ${c.code} before ${fmtDate(c.expiresAt)}!`
-            });
-          }
-          if (bdayDays !== null && bdayDays >= 0 && bdayDays <= 7 && !actions.birthdaySent) {
-            items.push({
-              id, c, type: "birthdaySent",
-              label: bdayDays === 0 ? "Birthday Today!" : `Birthday in ${bdayDays} day(s)`,
-              badge: "badge-accent",
-              msg: `Happy early birthday, ${c.name}! Celebrate with ${cfg.brandName}: ${cfg.birthdayOffer}. Show your VIP code ${c.code} this week!`
-            });
-          }
-          if (!actions.reviewSent && !c.rating) {
-            items.push({
-              id, c, type: "reviewSent", label: "Post-Visit Review Request",
-              badge: "badge-ok",
-              msg: `Hi ${c.name}, thank you for visiting ${cfg.brandName}! How was your experience? Tap here to leave a quick review: ${cfg.reviewUrl}`
-            });
-          }
-        });
-        return items;
-      }
-
-      function renderQueue() {
-        const items = buildQueueItems();
-        $("queueCountLabel").textContent = `${items.length} follow-up message(s) ready to send.`;
-        const box = $("queueContainer");
-        if (!items.length) {
-          box.innerHTML = `<p class="hint">All caught up! Toggle "Show all unclaimed" to preview messages right after a test check-in.</p>`;
-          return;
-        }
-        box.innerHTML = items.map((it, idx) => {
-          const tg = tgUrl(it.c.telegram);
-          return `
-            <div class="queue-item">
-              <div class="queue-head">
-                <strong>${esc(it.c.name)} <span class="hint">(${esc(it.c.phone)})</span></strong>
-                <span class="badge ${it.badge}">${esc(it.label)}</span>
-              </div>
-              <div class="queue-msg">${esc(it.msg)}</div>
-              <div class="actions-row">
-                <a class="btn btn-sm btn-wa" href="${waUrl(it.c.phone, it.msg)}" target="_blank" rel="noopener">WhatsApp</a>
-                <a class="btn btn-sm" href="${smsUrl(it.c.phone, it.msg)}">SMS</a>
-                ${tg ? `<a class="btn btn-sm btn-tg" href="${tg}" target="_blank" rel="noopener" data-copy-idx="${idx}">Telegram</a>` : ""}
-                <button type="button" class="btn-sm" data-copy-idx="${idx}">Copy</button>
-                <button type="button" class="btn-sm btn-ok" data-mark-id="${esc(it.id)}" data-mark-type="${it.type}">Mark Sent</button>
-              </div>
-            </div>`;
-        }).join("");
-
-        box.querySelectorAll("[data-copy-idx]").forEach((el) => {
-          el.addEventListener("click", () => copyText(items[Number(el.dataset.copyIdx)].msg, "Message copied!"));
-        });
-        box.querySelectorAll("[data-mark-id]").forEach((el) => {
-          el.addEventListener("click", async () => {
-            const id = el.dataset.markId;
-            const key = el.dataset.markType;
-            const nextActions = { ...(state.customers[id]?.actions || {}), [key]: true };
-            await patchCustomer(id, { actions: nextActions });
-            renderQueue();
-            toast("Marked as sent.");
-          });
-        });
-      }
-      $("includeAllReminders").addEventListener("change", renderQueue);
-
-      /* ---------- Tab 3: Customers ---------- */
-      function filteredCustomers() {
-        const q = ($("custSearch").value || "").trim().toLowerCase();
-        const f = $("custFilter").value;
-        return Object.entries(state.customers)
-          .filter(([, c]) => {
-            if (f === "unclaimed" && c.redeemed) return false;
-            if (f === "redeemed" && !c.redeemed) return false;
-            if (f === "repeat" && (c.visits || 0) < 2) return false;
-            if (!q) return true;
-            return `${c.name} ${c.phone} ${c.code} ${c.email || ""} ${c.telegram || ""}`.toLowerCase().includes(q);
-          })
-          .sort((a, b) => new Date(b[1].createdAt) - new Date(a[1].createdAt));
-      }
-
-      function renderCustomers() {
-        const rows = filteredCustomers();
-        const body = $("custTableBody");
-        if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="6" class="hint" style="text-align:center;padding:20px;">No customers yet. Scan your QR code or test the Customer View to add one!</td></tr>`;
-          return;
-        }
-        body.innerHTML = rows.map(([id, c]) => {
-          const refLink = `${baseCustomerUrl()}?ref=${encodeURIComponent(c.code)}`;
-          const inviteMsg = `Thanks for redeeming at ${state.config.brandName}, ${c.name}! ${state.config.referralOffer}. Share your link: ${refLink}`;
-          return `
-            <tr>
-              <td>
-                <strong>${esc(c.name)}</strong><br>
-                <span class="hint">${esc(c.phone)}</span>
-                ${c.telegram ? `<br><span class="hint">${esc(c.telegram)}</span>` : ""}
-                ${c.referredBy ? `<br><span class="badge badge-accent">Ref: ${esc(c.referredBy)}</span>` : ""}
-              </td>
-              <td>
-                <span class="mono">${esc(c.code)}</span><br>
-                ${c.redeemed ? `<span class="badge badge-ok">Redeemed</span>` : `<span class="badge badge-warn">Due ${fmtDate(c.expiresAt)}</span>`}
-              </td>
-              <td>${c.birthday ? esc(c.birthday) : "—"}</td>
-              <td>${c.visits || 1} visit(s)<br><span class="hint">${c.points || 0} pts • ${c.referralsCount || 0} ref</span></td>
-              <td>${c.rating ? `${c.rating}/5 ★` : "—"}${c.reviewNote ? `<br><span class="hint">${esc(c.reviewNote)}</span>` : ""}</td>
-              <td>
-                <div class="actions-row">
-                  ${!c.redeemed ? `<button type="button" class="btn-sm btn-ok" data-redeem="${esc(id)}">Redeem</button>` : `<button type="button" class="btn-sm" data-visit="${esc(id)}">+1 Visit</button>`}
-                  <a class="btn btn-sm btn-wa" href="${waUrl(c.phone, inviteMsg)}" target="_blank" rel="noopener">Refer Msg</a>
-                  <button type="button" class="btn-sm btn-danger" data-del="${esc(id)}">Delete</button>
-                </div>
-              </td>
-            </tr>`;
-        }).join("");
-
-        body.querySelectorAll("[data-redeem]").forEach((b) => {
-          b.addEventListener("click", async () => {
-            const id = b.dataset.redeem;
-            const c = state.customers[id];
-            await patchCustomer(id, {
-              redeemed: true, redeemedAt: new Date().toISOString(),
-              visits: (c.visits || 1) + 1,
-              points: (c.points || 0) + (Number(state.config.pointsPerVisit) || 10)
-            });
-            renderAllAdmin();
-            toast("Voucher redeemed! Referral offer unlocked.");
-          });
-        });
-        body.querySelectorAll("[data-visit]").forEach((b) => {
-          b.addEventListener("click", async () => {
-            const id = b.dataset.visit;
-            const c = state.customers[id];
-            await patchCustomer(id, {
-              visits: (c.visits || 1) + 1,
-              points: (c.points || 0) + (Number(state.config.pointsPerVisit) || 10)
-            });
-            renderAllAdmin();
-            toast("+1 visit & points added.");
-          });
-        });
-        body.querySelectorAll("[data-del]").forEach((b) => {
-          b.addEventListener("click", async () => {
-            const id = b.dataset.del;
-            if (!confirm(`Delete ${state.customers[id]?.name || "this customer"}?`)) return;
-            delete state.customers[id];
-            saveCache();
-            try { await fetch(fbEndpoint(`customers/${id}`), { method: "DELETE" }); } catch (_) {}
-            renderAllAdmin();
-            toast("Deleted.");
-          });
-        });
-      }
-      $("custSearch").addEventListener("input", renderCustomers);
-      $("custFilter").addEventListener("change", renderCustomers);
-      $("refreshBtn").addEventListener("click", syncFromCloud);
-
-      $("exportCsvBtn").addEventListener("click", () => {
-        const headers = ["Name","Phone","Email","Telegram","Birthday","Code","Redeemed","Visits","Points","Referrals","ReferredBy","Rating","Note","CreatedAt"];
-        const lines = [headers.join(",")];
-        Object.values(state.customers).forEach((c) => {
-          const vals = [c.name,c.phone,c.email,c.telegram,c.birthday,c.code,c.redeemed,c.visits,c.points,c.referralsCount,c.referredBy,c.rating,c.reviewNote,c.createdAt];
-          lines.push(vals.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
-        });
-        const blob = new Blob([lines.join("\n")], { type: "text/csv" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `${(state.config.brandName || "vip").toLowerCase().replace(/\s+/g, "-")}-customers.csv`;
-        a.click();
-      });
-
-      /* ---------- Tab 4: Broadcast ---------- */
-      function bcTargets() {
-        const aud = $("bcAudience").value;
-        return Object.entries(state.customers).filter(([, c]) => {
-          if (aud === "unclaimed") return !c.redeemed;
-          if (aud === "repeat") return (c.visits || 0) >= 2;
-          return true;
-        });
-      }
-      function renderBroadcast() {
-        const list = bcTargets();
-        const rawMsg = $("bcText").value.trim() || `Hi {name}! Exclusive VIP update from ${state.config.brandName} today.`;
-        const box = $("bcRecipientList");
-        if (!list.length) {
-          box.innerHTML = `<p class="hint">No recipients match this audience.</p>`;
-        } else {
-          box.innerHTML = list.map(([id, c]) => {
-            const msg = rawMsg.replace(/\{name\}/gi, c.name || "friend");
-            const done = state.bcSentIds.has(id);
-            return `
-              <div class="bc-row" style="${done ? "opacity:.55;" : ""}">
-                <div><strong>${esc(c.name)}</strong> <span class="hint">${esc(c.phone)}</span></div>
-                <div class="actions-row">
-                  <a class="btn btn-sm btn-wa" href="${waUrl(c.phone, msg)}" target="_blank" rel="noopener" data-bcsent="${esc(id)}">WhatsApp</a>
-                  <a class="btn btn-sm" href="${smsUrl(c.phone, msg)}" data-bcsent="${esc(id)}">SMS</a>
-                  ${done ? `<span class="badge badge-ok">Sent</span>` : ""}
-                </div>
-              </div>`;
-          }).join("");
-          box.querySelectorAll("[data-bcsent]").forEach((el) => {
-            el.addEventListener("click", () => { state.bcSentIds.add(el.dataset.bcsent); renderBroadcast(); });
-          });
-        }
-        const hist = Object.values(state.broadcasts).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-        $("bcHistoryList").innerHTML = hist.length
-          ? hist.map((b) => `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${fmtDate(b.createdAt)}</strong> (${b.count} recipients): ${esc(b.text)}</div>`).join("")
-          : "No broadcasts logged yet.";
-      }
-      $("bcTemplateSlow").addEventListener("click", () => {
-        $("bcText").value = `Hi {name}! Slow Monday treat at ${state.config.brandName}: enjoy 20% off in-store today only (2 PM - 6 PM). Reply to reserve your size!`;
-        renderBroadcast();
-      });
-      $("bcTemplateDrop").addEventListener("click", () => {
-        $("bcText").value = `Hi {name}! VIP early access — a new ${state.config.brandName} capsule just dropped. Stop by first before pieces sell out!`;
-        renderBroadcast();
-      });
-      $("bcAudience").addEventListener("change", () => { state.bcSentIds.clear(); renderBroadcast(); });
-      $("bcText").addEventListener("input", renderBroadcast);
-      $("bcCopyAllBtn").addEventListener("click", () => {
-        const phones = bcTargets().map(([, c]) => c.phone).join(", ");
-        copyText(`${$("bcText").value}\n\nNumbers: ${phones}`, "Message & numbers copied!");
-      });
-      $("bcLogBtn").addEventListener("click", async () => {
-        const text = $("bcText").value.trim();
-        if (!text) return toast("Write a message first.");
-        const entry = { text, count: bcTargets().length, createdAt: new Date().toISOString() };
-        let id = "local_" + Date.now();
-        try {
-          const r = await fetch(fbEndpoint("broadcasts"), {
-            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry)
-          });
-          const j = await r.json();
-          if (j && j.name) id = j.name;
-        } catch (_) {}
-        state.broadcasts[id] = entry;
-        state.bcSentIds.clear();
-        saveCache(); renderBroadcast(); toast("Broadcast saved!");
-      });
-
-      /* ---------- Tab 5: Settings ---------- */
-      $("saveSettingsBtn").addEventListener("click", async () => {
-        const nextUrl = $("setFirebaseUrl").value.trim().replace(/\/+$/, "");
-        if (!nextUrl) return toast("Firebase URL cannot be empty.");
-        state.config = {
-          brandName: $("setBrand").value.trim() || "ZEMENAY",
-          tagline: $("setTagline").value.trim(),
-          city: $("setCity").value.trim(),
-          website: $("setWebsite").value.trim(),
-          accent: $("setAccent").value || "#c8a25e",
-          voucherPrefix: ($("setPrefix").value.trim() || "ZEM").toUpperCase(),
-          welcomeOffer: $("setWelcome").value.trim() || "15% off your next piece",
-          voucherDays: Math.max(1, Number($("setDays").value) || 14),
-          birthdayOffer: $("setBirthday").value.trim(),
-          referralOffer: $("setReferral").value.trim(),
-          reviewUrl: $("setReviewUrl").value.trim(),
-          pointsPerVisit: Math.max(1, Number($("setPoints").value) || 10),
-          staffPin: $("setPin").value.trim() || "2026",
-          firebaseUrl: nextUrl
-        };
-        saveCache();
+      /* ---------- Init ---------- */
+      $("brandLogo").addEventListener("error", () => {
+        $("brandLogo").dataset.broken = "1";
         applyBranding();
-        const remoteCfg = { ...state.config };
-        delete remoteCfg.firebaseUrl;
-        try {
-          const r = await fetch(fbEndpoint("config"), {
-            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(remoteCfg)
-          });
-          $("settingsStatus").textContent = r.ok ? "Saved & synced to Firebase!" : "Saved locally (check Firebase Rules).";
-        } catch (_) {
-          $("settingsStatus").textContent = "Saved locally (offline).";
-        }
-        renderAllAdmin();
-        toast("Brand settings saved!");
       });
-
-      /* ---------- KPIs & Init ---------- */
-      function renderAllAdmin() {
-        const all = Object.values(state.customers);
-        $("kpiTotal").textContent = all.length;
-        $("kpiRedeemed").textContent = all.filter((c) => c.redeemed).length;
-        $("kpiUnclaimed").textContent = all.filter((c) => !c.redeemed).length;
-        $("kpiReferrals").textContent = all.reduce((s, c) => s + (c.referralsCount || 0), 0);
-        renderQueue();
-        renderCustomers();
-        renderBroadcast();
-      }
 
       function init() {
-        loadCache();
+        loadCachedConfig();
         applyBranding();
+
         const params = new URLSearchParams(location.search);
-        const ref = params.get("ref");
+        const ref = (params.get("ref") || "").trim().toUpperCase();
         if (ref) {
-          $("cRef").value = ref.toUpperCase();
+          $("cRef").value = ref;
           $("refInviteBadge").classList.remove("hidden");
         }
-        const savedPass = JSON.parse(localStorage.getItem(STORAGE_MY_PASS) || "null");
-        if (savedPass && savedPass.id && savedPass.data && !ref) {
-          showPass(savedPass.id, savedPass.data);
+
+        let savedPass = null;
+        try {
+          savedPass = JSON.parse(localStorage.getItem(STORAGE_MY_PASS) || "null");
+        } catch (_) {}
+
+        if (savedPass && savedPass.data && savedPass.data.code && !ref) {
+          // Wait briefly if deferred qrcodejs script is still loading
+          showPass(savedPass);
+          if (typeof QRCode === "undefined") {
+            window.addEventListener("load", () => {
+              if (state.activePass?.data?.code) renderPassQr(state.activePass.data.code);
+            }, { once: true });
+          }
         }
-        syncFromCloud();
-        if (params.get("mode") === "admin") $("staffBtn").click();
+
+        fetchPublicConfig();
       }
 
-      init();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
